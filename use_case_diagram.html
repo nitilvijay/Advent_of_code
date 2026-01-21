@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem vs Solution - Light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f1f5f9; /* Slate 100 */
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Slide Container */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(148, 163, 184, 0.25);
+            display: flex;
+            flex-direction: column;
+            padding: 50px 60px;
+        }
+
+        /* 2. BACKGROUND DECORATION */
+        .bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .blob-1 {
+            top: -150px;
+            right: -100px;
+            width: 600px;
+            height: 600px;
+            background-color: #e0f2fe; /* Sky 100 */
+        }
+
+        .blob-2 {
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background-color: #ffe4e6; /* Rose 100 (Subtle red for problem side) */
+        }
+
+        /* 3. CONTENT STRUCTURE */
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 40px;
+        }
+
+        /* Panels */
+        .panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        /* Panel Headers */
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid;
+        }
+
+        .panel-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .panel-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            margin: 5px 0 0 0;
+            font-weight: 400;
+        }
+
+        /* Lists */
+        .point-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto; /* Just in case text is too long */
+        }
+
+        .point-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .point-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .point-icon {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .point-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: #334155; /* Slate 700 */
+        }
+
+        /* Specific Styling: The Problem */
+        .problem-panel .panel-header {
+            border-color: #fecdd3; /* Rose 200 */
+        }
+        .problem-panel .panel-title {
+            color: #be123c; /* Rose 700 */
+        }
+        .problem-panel .point-icon {
+            background-color: #ffe4e6;
+            color: #be123c;
+        }
+
+        /* Specific Styling: The Solution */
+        .solution-panel .panel-header {
+            border-color: #bae6fd; /* Sky 200 */
+        }
+        .solution-panel .panel-title {
+            color: #0369a1; /* Sky 700 */
+        }
+        .solution-panel .point-icon {
+            background-color: #e0f2fe;
+            color: #0284c7;
+        }
+
+        /* Brand Highlight for "Converge" */
+        .brand-highlight {
+            color: #0ea5e9; /* Sky 500 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Decorative blobs -->
+        <div class="bg-blob blob-1"></div>
+        <div class="bg-blob blob-2"></div>
+
+        <div class="content-wrapper">
+            
+            <!-- COLUMN 1: THE PROBLEM -->
+            <div class="panel problem-panel">
+                <div class="panel-header">
+                    <div class="point-icon" style="width: 48px; height: 48px; font-size: 20px;">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h2 class="panel-title">The Problem</h2>
+                        <p class="panel-subtitle">Current Challenges in the Ecosystem</p>
+                    </div>
+                </div>
+
+                <ul class="point-list">
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-users-slash"></i></div>
+                        <div class="point-text">
+                            Many project ideas fail not because they lack potential, but because students struggle to find like-minded collaborators beyond their immediate circles to build their ideas to life.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <div class="point-text">
+                            Passive, theory-heavy learning environments result in students’ inability to practically apply learnt concepts and reduced exposure to implementation friction - a critical phase in students’ journeys to becoming industry-ready developers.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-mountain"></i></div>
+                        <div class="point-text">
+                            Beginners face a steep barrier when entering open-source development, often discouraged by the lack of small, beginner-friendly projects and overwhelming codebases.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-compass"></i></div>
+                        <div class="point-text">
+                            Many students lack exposure to the research ecosystem and don’t know where to start, despite the presence of faculty willing to mentor and guide them.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- COLUMN 2: THE SOLUTION -->
+            <div class="panel solution-panel">
+                <div class="panel-header">
+                    <div class="point-icon" style="width: 48px; height: 48px; font-size: 20px;">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <h2 class="panel-title">The Solution <span class="brand-highlight" style="font-weight: 400; opacity: 0.5;">|</span> Converge</h2>
+                        <p class="panel-subtitle">A Campus-First Collaboration Platform</p>
+                    </div>
+                </div>
+
+                <ul class="point-list">
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="point-text">
+                            We propose Converge, a campus-first collaboration platform that enables students to discover, team up, and build real-world projects and research within their own institution.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="point-text">
+                            Project ideas are posted and aspiring student collaborators upload their resumes/CVs. AI-powered peer recommender system gives the top-N most suited student teammate recommendations using a combination of keyword mapping techniques and clustering algorithms.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="point-text">
+                            Allows for improved talent visibility within the campus and a stronger peer-to-peer mentorship-cum-collaboration culture.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="point-text">
+                            Serves as a shared space where faculty publish active research areas, expanding student exposure and research participation.
+                        </div>
+                    </li>
+                    <li class="point-item">
+                        <div class="point-icon"><i class="fa-solid fa-hammer"></i></div>
+                        <div class="point-text">
+                            Shift from passive theory to active, project-driven learning, emphasising on exposing students to implementation friction. Dedicated open-source section to provide open-source newbies first-hand experience in the domain.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
